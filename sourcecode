@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Go Blue Jays Animation</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@700&display=swap');
+
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #003DA5; /* Blue Jays blue */
+    overflow: hidden;
+    font-family: 'Roboto', sans-serif;
+  }
+
+  .container {
+    text-align: center;
+    position: relative;
+  }
+
+  /* Logo animation */
+  .logo {
+    width: 150px;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* Text animation */
+  .text {
+    color: #FFFFFF;
+    font-size: 2rem;
+    margin-top: 20px;
+    opacity: 0;
+    animation: fadeInText 1s forwards;
+  }
+
+  @keyframes fadeInText {
+    to { opacity: 1; }
+  }
+
+  /* Flying confetti effect */
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #FFFFFF;
+    top: 0;
+    left: 50%;
+    opacity: 0.8;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(600px) translateX(-100px) rotate(360deg); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Reliable MLB-hosted PNG -->
+  <img class="logo" src="https://a.espncdn.com/i/teamlogos/mlb/500/tor.png" alt="Blue Jays Logo">
+  <div class="text" id="text">Go Blue Jays!</div>
+</div>
+
+<script>
+  // Confetti generation
+  const container = document.querySelector('.container');
+
+  function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.classList.add('confetti');
+    confetti.style.left = Math.random() * window.innerWidth + 'px';
+    confetti.style.animationDuration = 2 + Math.random() * 3 + 's';
+    container.appendChild(confetti);
+    setTimeout(() => confetti.remove(), 5000);
+  }
+
+  // Generate confetti every 200ms
+  setInterval(createConfetti, 200);
+
+  // Animate text repeatedly
+  const text = document.getElementById('text');
+  let colors = ['#FFFFFF', '#E8291C', '#003DA5']; // white, red, blue
+  let colorIndex = 0;
+
+  setInterval(() => {
+    colorIndex = (colorIndex + 1) % colors.length;
+    text.style.color = colors[colorIndex];
+  }, 500);
+</script>
+
+</body>
+</html>
